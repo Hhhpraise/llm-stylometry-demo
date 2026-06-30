@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LLM Stylometry — 25-dimensional AI text detection running entirely in your browser. Paste text, see the fingerprint.">
+  <meta name="author" content="Praise">
+  <meta property="og:title" content="LLM Stylometry — AI Text Detection">
+  <meta property="og:description" content="25-dimensional stylometric analysis. Paste text, identify AI writing. Runs in your browser.">
+  <meta property="og:type" content="website">
+  <title>LLM Stylometry — AI Text Detection</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand"><span class="nav-brand-dot"></span>LLM Stylometry</a>
+      <div class="nav-links">
+        <a href="#hero" class="nav-link active">Try It</a>
+        <a href="#methodology" class="nav-link">Methodology</a>
+        <a href="https://github.com/Hhhpraise/llm-stylometry" class="nav-link" target="_blank" rel="noopener">Research</a>
+        <a href="https://hhhpraise.github.io/portfolio/" class="nav-cta" target="_blank" rel="noopener">My Work &rarr;</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section id="hero" class="hero">
+    <div class="container-narrow" style="width:100%">
+
+      <div class="hero-badge"><span class="hero-badge-dot"></span>Research · 2026</div>
+
+      <h1 class="hero-title">Not all text <em>is human.</em></h1>
+      <p class="subtitle hero-subtitle">
+        25-dimensional stylometric analysis reveals the fingerprint of AI-generated writing.
+        Paste text below — everything runs in your browser. No server, no API, no data leaves your machine.
+      </p>
+
+      <div class="hero-meta">
+        <div><div class="hero-meta-num">25</div><div class="hero-meta-label">Stylometric features</div></div>
+        <div><div class="hero-meta-num">3,356</div><div class="hero-meta-label">Training samples</div></div>
+        <div><div class="hero-meta-num">700/700</div><div class="hero-meta-label">Cross-platform parity</div></div>
+      </div>
+
+      <!-- Detector -->
+      <div class="detector-wrap">
+        <div class="detector-card">
+          <div class="loading-bar" id="loadingBar"></div>
+          <div class="detector-card-inner">
+            <div class="detector-card-label">Analysis input</div>
+            <textarea class="detector-textarea" id="detectorInput"
+              placeholder="Paste 50+ words — an essay, article, email, or any text you're curious about..."
+              autofocus></textarea>
+            <div class="detector-footer">
+              <span class="detector-wordcount" id="wordCount">0 words · 0 chars</span>
+              <div class="detector-actions">
+                <span class="detector-shortcut">Ctrl + ↵</span>
+                <button class="btn btn-primary" id="analyzeBtn" disabled>Analyze</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-panel" id="resultPanel">
+            <div class="result-divider"></div>
+            <div class="result-inner" id="resultContent"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Methodology ── -->
+  <section id="methodology" class="methodology section">
+    <div class="container">
+
+      <h2>How it works</h2>
+      <p class="subtitle">Three steps, all computed locally. No server, no API keys, no data leaves your browser.</p>
+      <div class="methodology-divider"></div>
+
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-icon">1</div>
+          <h4>Extract</h4>
+          <p>25 stylometric features computed from your text — lexical diversity, sentence rhythm, punctuation patterns, word choice, and structural markers. Pure regex + arithmetic, identical logic to the Python research pipeline.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-icon">2</div>
+          <h4>Classify</h4>
+          <p>An XGBoost model (200 trees, max depth 6) transpiled to JavaScript via m2cgen scores the 25-dimensional vector. Inference takes under 10ms. Trained on 3,356 human and AI texts across 6 domains.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-icon">3</div>
+          <h4>Visualize</h4>
+          <p>Your text's fingerprint plotted against human and AI baselines on an interactive radar chart. The top 5 discriminating features are highlighted with deviation bars showing exactly where your text differs.</p>
+        </div>
+      </div>
+
+      <!-- Comparison Radar -->
+      <div class="chart-section reveal">
+        <h3>Stylometric Fingerprint</h3>
+        <p class="subtitle">Mean feature vectors for human-written and AI-generated text across all 25 dimensions. The two profiles diverge measurably — word count, paragraph structure, and stopword usage drive the separation.</p>
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h4>Human vs AI — 25-dimension radar overlay</h4>
+            <span class="chart-card-badge">Training data</span>
+          </div>
+          <div style="max-width:520px;margin:0 auto">
+            <canvas id="comparisonRadar" height="380"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature Importance -->
+      <div class="chart-section reveal">
+        <h3>What drives the classifier</h3>
+        <p class="subtitle">XGBoost feature importance rankings. Word count and paragraph structure dominate; word-choice features (adverbs, function words, adjectives) form the second tier. Sentence rhythm (burstiness) and punctuation round out the signal.</p>
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h4>Top 12 features by importance gain</h4>
+            <span class="chart-card-badge">XGBoost</span>
+          </div>
+          <canvas id="featureImportanceChart" height="340"></canvas>
+        </div>
+      </div>
+
+      <!-- Validation -->
+      <div class="validation-card reveal">
+        <div class="validation-check">&#10003;</div>
+        <h3>Cross-Platform Validation</h3>
+        <p>The JavaScript feature extractor produces output identical to the Python implementation across 700 test samples — verified within floating-point tolerance (1e-6). Browser inference matches the Python model for 100% of samples.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="nav-brand-dot"></span>
+          LLM Stylometry · Built by <a href="https://hhhpraise.github.io/portfolio/" class="footer-link" target="_blank" rel="noopener">Praise</a>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/Hhhpraise/llm-stylometry" class="footer-link" target="_blank" rel="noopener">Research repo</a>
+          <a href="https://github.com/Hhhpraise/llm-stylometry-demo" class="footer-link" target="_blank" rel="noopener">Demo source</a>
+          <a href="https://github.com/Hhhpraise/llm-stylometry/blob/main/LICENSE" class="footer-link" target="_blank" rel="noopener">MIT</a>
+          <a href="https://hhhpraise.github.io/portfolio/" class="footer-link" target="_blank" rel="noopener">Portfolio</a>
+        </div>
+      </div>
+      <p class="footer-privacy">Model runs entirely in your browser. No data ever leaves your computer.</p>
+    </div>
+  </footer>
+
+  <script src="js/chart.umd.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/extractor.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/ui.js"></script>
+  <script>loadFingerprints();</script>
+</body>
+</html>
